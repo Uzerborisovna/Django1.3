@@ -1,0 +1,105 @@
+< !DOCTYPE
+html >
+< html
+lang = "ru" >
+< head >
+< meta
+charset = "UTF-8" >
+< title > Каталог
+телефонов < / title >
+< style >
+body
+{font - family: Arial;
+padding: 20
+px;}
+.phone - card
+{
+    border: 1px solid  # ddd;
+    padding: 15px;
+margin: 10
+px
+0;
+border - radius: 8
+px;
+display: flex;
+align - items: center;
+}
+.phone - card
+img
+{width: 100px;
+margin - right: 20
+px;}
+.phone - card
+h3
+{margin: 0;}
+.phone - card
+a
+{text - decoration: none;
+color:  # 007bff; }
+.sort - links
+{margin: 20px 0;}
+.sort - links
+a
+{margin - right: 15px;}
+< / style >
+    < / head >
+        < body >
+        < h1 >📱 Каталог
+телефонов < / h1 >
+
+              < div
+
+
+class ="sort-links" >
+
+< strong > Сортировка: < / strong >
+< a
+href = "?sort=name" > По
+имени(А - Я) < / a >
+< a
+href = "?sort=-name" > По
+имени(Я - А) < / a >
+< a
+href = "?sort=price" > По
+цене(дешевле) < / a >
+< a
+href = "?sort=-price" > По
+цене(дороже) < / a >
+< / div >
+
+< div
+
+
+class ="phone-list" >
+
+
+{ %
+for phone in phones %}
+< div
+
+
+class ="phone-card" >
+
+< img
+src = "{{ phone.image }}"
+alt = "{{ phone.name }}" >
+< div >
+< h3 > < a
+href = "/catalog/{{ phone.slug }}" > {{phone.name}} < / a > < / h3 >
+< p > Цена: {{phone.price}}
+руб. < / p >
+< p > Дата
+выхода: {{phone.release_date}} < / p >
+< p > LTE: { % if phone.lte_exists %}✅ Да
+{ % else %}❌ Нет
+{ % endif %} < / p >
+< / div >
+< / div >
+{ % empty %}
+< p > Телефоны
+не
+найдены < / p >
+{ % endfor %}
+< / div >
+< / body >
+< / html >

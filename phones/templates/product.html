@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ phone.name }}</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .phone-detail {
+            border: 1px solid #ddd;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 600px;
+        }
+        .phone-detail img { max-width: 100%; }
+        .phone-detail h1 { margin-top: 0; }
+        .back-link { margin-top: 20px; display: inline-block; }
+    </style>
+</head>
+<body>
+    <div class="phone-detail">
+        <h1>{{ phone.name }}</h1>
+        <img src="{{ phone.image }}" alt="{{ phone.name }}">
+        <p><strong>Цена:</strong> {{ phone.price }} руб.</p>
+        <p><strong>Дата выхода:</strong> {{ phone.release_date }}</p>
+        <p><strong>LTE:</strong> {% if phone.lte_exists %}✅ Да{% else %}❌ Нет{% endif %}</p>
+        <p><strong>Ссылка (slug):</strong> {{ phone.slug }}</p>
+        <a href="/catalog" class="back-link">← Назад в каталог</a>
+    </div>
+</body>
+</html>
